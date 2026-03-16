@@ -1,0 +1,458 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Apple System Color Tokens ── */
+:root {
+  --bg-primary:       #ffffff;
+  --bg-secondary:     #f2f2f7;
+  --bg-tertiary:      #e5e5ea;
+  --bg-elevated:      #ffffff;
+  --bg-overlay:       rgba(255,255,255,0.92);
+
+  --label-primary:    #000000;
+  --label-secondary:  rgba(60,60,67,0.6);
+  --label-tertiary:   rgba(60,60,67,0.3);
+  --label-quaternary: rgba(60,60,67,0.18);
+
+  --separator:        rgba(60,60,67,0.12);
+  --separator-opaque: #c6c6c8;
+
+  --accent:           #000000;
+  --accent-soft:      rgba(0,0,0,0.06);
+  --accent-border:    rgba(0,0,0,0.14);
+
+  --fill-primary:     rgba(120,120,128,0.2);
+  --fill-secondary:   rgba(120,120,128,0.16);
+  --fill-tertiary:    rgba(118,118,128,0.12);
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.07);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.13), 0 6px 16px rgba(0,0,0,0.08);
+  --shadow-sheet: 0 -8px 40px rgba(0,0,0,0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary:       #000000;
+    --bg-secondary:     #1c1c1e;
+    --bg-tertiary:      #2c2c2e;
+    --bg-elevated:      #1c1c1e;
+    --bg-overlay:       rgba(28,28,30,0.95);
+
+    --label-primary:    #ffffff;
+    --label-secondary:  rgba(235,235,245,0.6);
+    --label-tertiary:   rgba(235,235,245,0.3);
+    --label-quaternary: rgba(235,235,245,0.16);
+
+    --separator:        rgba(84,84,88,0.36);
+    --separator-opaque: #38383a;
+
+    --accent:           #ffffff;
+    --accent-soft:      rgba(255,255,255,0.08);
+    --accent-border:    rgba(255,255,255,0.12);
+
+    --fill-primary:     rgba(120,120,128,0.36);
+    --fill-secondary:   rgba(120,120,128,0.32);
+    --fill-tertiary:    rgba(118,118,128,0.24);
+
+    --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+    --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+    --shadow-lg:  0 16px 48px rgba(0,0,0,0.7);
+    --shadow-sheet: 0 -8px 40px rgba(0,0,0,0.5);
+  }
+}
+
+/* ── Animations ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes scanLine {
+  0%, 100% { top: 3%; }
+  50%       { top: 94%; }
+}
+@keyframes popIn {
+  0%   { transform: scale(0.3); opacity: 0; }
+  70%  { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes slideUpPeek {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(var(--peek-y)); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Root ── */
+.ds-root {
+  font-family: -apple-system, "SF Pro Display", "SF Pro Text", BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ── Nav ── */
+.ds-nav {
+  position: relative;
+  z-index: 10;
+  padding: 0 20px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--separator);
+  flex-shrink: 0;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.ds-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ds-nav-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-nav-icon svg,
+.ds-nav-icon img {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ds-nav-icon svg,
+  .ds-nav-icon img {
+    filter: invert(0);
+  }
+}
+
+.ds-nav-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--label-primary);
+  letter-spacing: -0.3px;
+}
+
+.ds-nav-hint {
+  font-size: 12px;
+  color: var(--label-tertiary);
+}
+
+/* ── Background ── */
+.ds-bg {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 20px;
+  background: var(--bg-secondary);
+}
+
+/* ── Import Buttons ── */
+.ds-import-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.ds-import-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--separator);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+.ds-import-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.ds-import-btn:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.ds-import-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--fill-tertiary);
+  color: var(--label-primary);
+}
+/* Remove old green/blue color classes — everything is monochrome now */
+.ds-import-icon.green,
+.ds-import-icon.blue {
+  background: var(--fill-tertiary);
+  color: var(--label-primary);
+}
+
+.ds-import-btn-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--label-primary);
+  margin-bottom: 2px;
+}
+.ds-import-btn-sub {
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+/* ── Scan Button ── */
+.ds-scan-btn {
+  width: 100%;
+  max-width: 380px;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: all 0.2s ease;
+  letter-spacing: -0.2px;
+}
+.ds-scan-btn.idle {
+  background: var(--fill-tertiary);
+  color: var(--label-quaternary);
+  cursor: default;
+}
+.ds-scan-btn.ready {
+  background: var(--accent);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+}
+.ds-scan-btn.ready:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+.ds-scan-btn.scanning {
+  background: var(--fill-secondary);
+  color: var(--label-secondary);
+  cursor: default;
+}
+
+/* ── Progress ── */
+.ds-progress {
+  width: 100%;
+  max-width: 380px;
+  animation: fadeUp 0.3s ease;
+}
+.ds-progress-bar-bg {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--fill-tertiary);
+  overflow: hidden;
+}
+.ds-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.18s ease;
+}
+.ds-progress-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.ds-progress-text { font-size: 12px; color: var(--label-tertiary); }
+.ds-progress-pct  { font-size: 12px; font-weight: 700; color: var(--label-primary); }
+
+/* ── Sheet ── */
+.ds-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-top: 1px solid var(--separator);
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--shadow-sheet);
+  transition: height 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.ds-sheet-handle-area {
+  flex-shrink: 0;
+  padding: 12px 0 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+}
+.ds-sheet-handle-area:active { cursor: grabbing; }
+
+.ds-sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--fill-primary);
+  border-radius: 99px;
+}
+
+.ds-sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ds-sheet-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--label-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.ds-sheet-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--label-primary);
+  letter-spacing: -0.5px;
+  margin-top: 2px;
+}
+
+/* ── Export Preview ── */
+.ds-export-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+  border: 1px solid var(--separator);
+}
+.ds-export-preview:hover  { transform: scale(1.012); }
+.ds-export-preview:active { transform: scale(0.99); }
+
+.ds-export-preview img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  display: block;
+  background: var(--bg-secondary);
+}
+
+.ds-export-pdf-thumb {
+  min-height: 160px;
+  background: var(--fill-tertiary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px;
+}
+.ds-export-pdf-thumb span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  max-width: 260px;
+  word-break: break-all;
+  text-align: center;
+}
+
+.ds-dl-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: #fff;
+}
+.ds-export-preview:hover .ds-dl-overlay { opacity: 1; }
+.ds-dl-overlay-text { font-size: 14px; font-weight: 700; }
+
+.ds-dl-hint {
+  font-size: 12px;
+  color: var(--label-tertiary);
+  text-align: center;
+}
+
+/* ── Meta ── */
+.ds-meta-row {
+  display: flex;
+  gap: 8px;
+}
+.ds-meta-item {
+  flex: 1;
+  background: var(--fill-tertiary);
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.ds-meta-label {
+  font-size: 10px;
+  color: var(--label-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+}
+.ds-meta-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-primary);
+}
+.ds-meta-value.green { color: var(--label-primary); }
+
+.ds-pdf-preview {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  border: 1px solid var(--separator);
+}
